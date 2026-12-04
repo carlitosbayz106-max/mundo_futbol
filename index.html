@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mundo Fútbol | Tu pasión, tu mundo</title>
+<style>
+:root{--bg:#080d0b;--panel:#111a16;--panel2:#17231d;--green:#20c878;--green2:#11965a;--white:#f4f7f5;--muted:#aab8b0;--line:#293a31}
+*{box-sizing:border-box}body{margin:0;background:#080d0b;color:var(--white);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{max-width:1160px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:rgba(8,13,11,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-weight:1000;letter-spacing:-1px;font-size:24px}.logo span{color:var(--green)}
+nav{display:flex;gap:22px;color:var(--muted);font-size:14px}nav a:hover{color:var(--green)}
+.cartbtn{border:1px solid var(--line);background:var(--panel);color:white;border-radius:999px;padding:11px 16px;cursor:pointer}
+.hero{padding:58px 0 48px;background:radial-gradient(ellipse at 78% 15%,rgba(32,200,120,.18),transparent 38%),linear-gradient(135deg,#0b120e,#101c15)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:28px}
+.eyebrow{color:var(--green);font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-3px;margin:16px 0}
+h1 span{color:var(--green)}.hero p{color:var(--muted);font-size:17px;line-height:1.6;max-width:520px}
+.primary{display:inline-block;background:var(--green);color:#041109;font-weight:800;padding:14px 21px;border-radius:9px;border:0;cursor:pointer;margin-top:12px}
+.hero-art{min-height:300px;border:1px solid #2c4938;border-radius:22px;background:linear-gradient(145deg,#14241b,#09110d);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.ball{font-size:150px;filter:drop-shadow(0 15px 22px #0009);transform:rotate(-18deg)}
+.art-label{position:absolute;bottom:18px;left:20px;font-size:12px;letter-spacing:2px;color:#c6d8ce}
+section{padding:42px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}
+h2{font-size:28px;margin:0 0 7px}.sub{color:var(--muted);margin:0;font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:9px 14px;border-radius:999px;cursor:pointer}
+.filter.active,.filter:hover{background:#123b27;border-color:var(--green);color:#dfffee}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#3a7654}
+.product-img{height:190px;background:linear-gradient(145deg,#20392b,#101813);display:flex;align-items:center;justify-content:center;font-size:76px;position:relative}
+.tag{position:absolute;top:12px;left:12px;background:var(--green);color:#06130b;font-size:10px;font-weight:bold;padding:6px 8px;border-radius:5px}
+.info{padding:15px}.category{font-size:10px;color:var(--green);text-transform:uppercase;letter-spacing:1px;font-weight:bold}
+.info h3{font-size:16px;margin:8px 0}.desc{font-size:12px;color:var(--muted);min-height:30px}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:8px}
+.price{font-size:18px;font-weight:900}.add{background:var(--green);color:#06130b;border:0;border-radius:7px;padding:9px 12px;font-weight:bold;cursor:pointer}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.benefit{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:13px}
+.benefit b{display:block;margin:8px 0}.benefit p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
+.overlay{position:fixed;inset:0;background:#000a;z-index:10;display:none}.overlay.show{display:block}
+.drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:#0e1712;padding:22px;overflow:auto;border-left:1px solid var(--line)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}.close{background:transparent;color:white;border:0;font-size:25px;cursor:pointer}
+.cart-line{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.qty{display:flex;align-items:center;gap:8px}.qty button{background:var(--panel2);color:white;border:1px solid var(--line);border-radius:5px;padding:4px 9px;cursor:pointer}
+.total{font-size:20px;font-weight:bold;display:flex;justify-content:space-between;margin:20px 0}
+form{display:grid;gap:10px;margin-top:18px}input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:#111d16;color:white;font:inherit}
+.note{font-size:11px;color:var(--muted);line-height:1.5}
+.empty{color:var(--muted);padding:30px 0;text-align:center}
+@media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:210px}.ball{font-size:110px}}
+@media(max-width:560px){.wrap{padding:0 14px}.nav{height:66px}nav{display:none}.logo{font-size:21px}.hero{padding:40px 0}.products{gap:10px}.product-img{height:145px;font-size:58px}.info{padding:11px}.info h3{font-size:14px}.price{font-size:15px}.add{padding:8px}.benefits{grid-template-columns:1fr}section{padding:32px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#">MUNDO <span>FÚTBOL</span></a>
+  <nav><a href="#productos">Productos</a><a href="#envios">Envíos y pagos</a><a href="#contacto">Contacto</a></nav>
+  <button class="cartbtn" onclick="openCart()">🛒 Carrito <span id="count">0</span></button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+  <div><div class="eyebrow">Indumentaria & accesorios</div><h1>EL FÚTBOL<br>ES <span>PARA TODOS.</span></h1>
+  <p>Encontrá camisetas retro, modelos actuales y accesorios para llevar tu pasión a todas partes.</p>
+  <a class="primary" href="#productos">VER PRODUCTOS ↗</a></div>
+  <div class="hero-art"><div class="ball">⚽</div><div class="art-label">TU PASIÓN, TU MUNDO.</div></div>
+</div></section>
+<section id="productos"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">Elegí lo que buscás</div><h2>Productos destacados</h2><p class="sub">Catálogo de demostración · precios de ejemplo</p></div></div>
+  <div class="filters" id="filters">
+    <button class="filter active" data-cat="Todos">Todos</button><button class="filter" data-cat="Retro">Retro</button><button class="filter" data-cat="Actuales">Actuales</button><button class="filter" data-cat="Accesorios">Accesorios</button>
+  </div>
+  <div class="products" id="products"></div>
+</div></section>
+<section id="envios"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Comprá con confianza</div><h2>Cómo comprar</h2></div></div>
+  <div class="benefits">
+    <div class="benefit"><div style="font-size:25px">📦</div><b>Envíos a toda Argentina</b><p>Coordinamos el envío a tu localidad. El costo se confirma antes de cerrar el pedido.</p></div>
+    <div class="benefit"><div style="font-size:25px">💳</div><b>Transferencia o efectivo</b><p>Elegí el medio de pago al realizar tu consulta. Los datos se confirman personalmente.</p></div>
+    <div class="benefit"><div style="font-size:25px">⚽</div><b>Pasión por el fútbol</b><p>Remeras y accesorios para hinchas y jugadores. Consultá disponibilidad de talles.</p></div>
+  </div>
+</div></section>
+</main>
+<footer id="contacto"><div class="wrap"><b style="color:white">MUNDO FÚTBOL</b><p>Tu pasión, tu mundo.</p><p>Catálogo de prueba. Los productos, precios y disponibilidad son ilustrativos.</p><span>© 2026 Mundo Fútbol</span></div></footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><div class="drawer">
+  <div class="drawer-head"><h2>Tu carrito</h2><button class="close" onclick="closeCart()">×</button></div>
+  <div id="cartItems"></div><div class="total"><span>Total</span><span id="total">$0</span></div>
+  <form id="checkout">
+    <h3 style="margin:4px 0">Datos para el pedido</h3>
+    <input id="customer" placeholder="Tu nombre" required>
+    <input id="phone" placeholder="Tu WhatsApp (con característica)" required>
+    <input id="city" placeholder="Localidad y provincia" required>
+    <select id="payment"><option value="">Medio de pago preferido</option><option>Transferencia</option><option>Efectivo (a coordinar)</option></select>
+    <textarea id="extra" rows="2" placeholder="Talles, equipo o consultas (opcional)"></textarea>
+    <button class="primary" type="submit">Preparar pedido</button>
+    <p class="note">Demostración: el botón prepara el texto del pedido para copiarlo. Todavía no hay cobros ni envíos integrados.</p>
+  </form>
+</div></div>
+<script>
+const products=[
+{id:1,name:"Camiseta retro Argentina",cat:"Retro",price:24900,emoji:"🇦🇷",desc:"Estilo clásico · Talles S al XXL",tag:"RETRO"},
+{id:2,name:"Camiseta retro Italia",cat:"Retro",price:26900,emoji:"🇮🇹",desc:"Diseño vintage · Consultar talles",tag:"CLÁSICA"},
+{id:3,name:"Camiseta actual selección",cat:"Actuales",price:29900,emoji:"⚽",desc:"Modelo actual · Talles S al XXL",tag:"NUEVA"},
+{id:4,name:"Camiseta actual de club",cat:"Actuales",price:29900,emoji:"🏟️",desc:"Varios equipos · Consultar stock",tag:"POPULAR"},
+{id:5,name:"Medias antideslizantes",cat:"Accesorios",price:8500,emoji:"🧦",desc:"Agarre para entrenamientos",tag:"ACCESORIO"},
+{id:6,name:"Canilleras deportivas",cat:"Accesorios",price:9900,emoji:"🥅",desc:"Livianas · Varios tamaños",tag:"ACCESORIO"},
+{id:7,name:"Short de fútbol",cat:"Accesorios",price:14500,emoji:"🩳",desc:"Cómodo para entrenar y jugar",tag:"DEPORTIVO"},
+{id:8,name:"Medias largas de fútbol",cat:"Accesorios",price:6500,emoji:"🧦",desc:"Varios colores disponibles",tag:"BÁSICO"}
+];
+let cart={};
+const money=n=>n.toLocaleString("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0});
+function renderProducts(cat="Todos"){
+ document.getElementById("products").innerHTML=products.filter(p=>cat==="Todos"||p.cat===cat).map(p=>`<article class="card"><div class="product-img"><span class="tag">${p.tag}</span>${p.emoji}</div><div class="info"><div class="category">${p.cat}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price-row"><span class="price">${money(p.price)}</span><button class="add" onclick="add(${p.id})">+ Agregar</button></div></div></article>`).join("");
+}
+function add(id){cart[id]=(cart[id]||0)+1;updateCart()}
+function change(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];updateCart()}
+function updateCart(){
+ let items=Object.entries(cart);let count=items.reduce((a,[id,q])=>a+q,0);let total=items.reduce((a,[id,q])=>a+products.find(p=>p.id==id).price*q,0);
+ document.getElementById("count").textContent=count;document.getElementById("total").textContent=money(total);
+ document.getElementById("cartItems").innerHTML=items.length?items.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="cart-line"><div><b>${p.name}</b><br><span style="color:#aab8b0">${money(p.price)} c/u</span></div><div class="qty"><button onclick="change(${id},-1)">−</button>${q}<button onclick="change(${id},1)">+</button></div></div>`}).join(""):'<div class="empty">Todavía no agregaste productos.</div>';
+}
+function openCart(){document.getElementById("overlay").classList.add("show")}
+function closeCart(){document.getElementById("overlay").classList.remove("show")}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderProducts(b.dataset.cat)}));
+document.getElementById("checkout").addEventListener("submit",e=>{
+ e.preventDefault();if(!Object.keys(cart).length){alert("Agregá al menos un producto al carrito.");return}
+ let lines=Object.entries(cart).map(([id,q])=>{let p=products.find(x=>x.id==id);return `- ${p.name} x${q}: ${money(p.price*q)}`});
+ let total=Object.entries(cart).reduce((a,[id,q])=>a+products.find(p=>p.id==id).price*q,0);
+ let msg=`PEDIDO - MUNDO FÚTBOL\nNombre: ${customer.value}\nWhatsApp: ${phone.value}\nLocalidad: ${city.value}\nPago: ${payment.value||"A coordinar"}\n\n${lines.join("\n")}\n\nTotal estimado: ${money(total)}\nNotas: ${extra.value||"Sin notas"}\n\nConsultar disponibilidad, envío y precio final.`;
+ const w=window.open("","_blank");if(w){w.document.write(`<pre style="white-space:pre-wrap;font:16px Arial;padding:20px">${msg.replace(/</g,"&lt;")}</pre><button onclick="navigator.clipboard.writeText(document.querySelector('pre').innerText)">Copiar pedido</button>`)}else{alert(msg)}
+});
+renderProducts();updateCart();
+</script>
+</body></html>
